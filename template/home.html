@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if user.is_authenticated %}
+<div class="card p-3 mb-3">
+    <h5>📊 Resumen General</h5>
+    <p><strong>Total Empleados:</strong> {{ total_empleados }}</p>
+
+    {% if ultima_nomina %}
+        <p><strong>Última Nómina:</strong> {{ ultima_nomina }}</p>
+        <p><strong>Total Neto Pagado:</strong> ${{ total_neto_pagado }}</p>
+    {% else %}
+        <p>No hay nóminas registradas.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock content  %}
+  
